@@ -4,7 +4,9 @@ function App() {
   return (
     <>
       <div>
-        <p>Hello, Vite + React!</p>
+        <p className="text-lg text-slate-600 bg-red-200">
+          Hello, Vite + React!
+        </p>
       </div>
     </>
   );
