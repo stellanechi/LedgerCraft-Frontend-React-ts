@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import heroImage from "../../assets/auth-image.png";
 import {
   ArrowLeftIcon,
   ChatIcon,
@@ -9,11 +10,10 @@ import {
 } from "./icons";
 
 /**
- * Photo shown behind the left brand panel. Drop your image at
- * `public/images/auth-hero.jpg` (or change this path). If the file is
- * missing the panel falls back to the brand gradient.
+ * Photo shown behind the left brand panel. Importing it lets Vite bundle it
+ * with a hashed URL, so it also works in production builds. For a sharp
+ * result on retina screens the source should be at least ~1200px wide.
  */
-const HERO_IMAGE = "src/assets/auth-image.png";
 const CURRENT_YEAR = new Date().getFullYear();
 
 type AuthLayoutProps = {
@@ -107,20 +107,30 @@ const backClass =
 
 function BrandPanel() {
   return (
-    <aside
-      className="relative hidden w-[46%] max-w-2xl shrink-0 overflow-hidden bg-brand-900 bg-cover bg-center text-white lg:flex lg:flex-col"
-      style={{
-        backgroundImage: `linear-gradient(180deg, rgba(7,51,45,0.35) 0%, rgba(7,51,45,0.15) 40%, rgba(4,24,21,0.92) 100%), url(${HERO_IMAGE}), linear-gradient(135deg, #0f6b5d 0%, #07332d 100%)`,
-      }}
-    >
-      <div className="flex items-start justify-between p-8">
+    <aside className="relative hidden w-[42%] max-w-[560px] shrink-0 overflow-hidden bg-brand-900 text-white lg:flex lg:flex-col">
+      {/* Rendered as an <img> (not a CSS background) so the browser decodes and
+          scales it at full quality. The panel is capped near the photo's
+          native width to avoid stretching it. */}
+      <img
+        src={heroImage}
+        alt=""
+        aria-hidden
+        decoding="async"
+        className="absolute inset-0 size-full object-cover object-[center_30%]"
+      />
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,51,45,0.35)_0%,rgba(7,51,45,0.1)_40%,rgba(4,24,21,0.92)_100%)]"
+      />
+
+      <div className="relative flex items-start justify-between p-8">
         <Logo />
         <span className="rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold tracking-wide ring-1 ring-white/20 backdrop-blur">
           USD / NGN
         </span>
       </div>
 
-      <div className="mt-auto p-8">
+      <div className="relative mt-auto p-8">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold tracking-wide uppercase ring-1 ring-white/20 backdrop-blur">
           <span className="size-1.5 rounded-full bg-emerald-400" />
           USD &amp; NGN Multi-Ledger
