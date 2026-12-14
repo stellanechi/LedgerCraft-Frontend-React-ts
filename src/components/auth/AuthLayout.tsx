@@ -1,13 +1,19 @@
 import { useEffect, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowLeftIcon, ChatIcon, ChevronDownIcon, GlobeIcon, VaultIcon } from "./icons";
+import {
+  ArrowLeftIcon,
+  ChatIcon,
+  ChevronDownIcon,
+  GlobeIcon,
+  VaultIcon,
+} from "./icons";
 
 /**
  * Photo shown behind the left brand panel. Drop your image at
  * `public/images/auth-hero.jpg` (or change this path). If the file is
  * missing the panel falls back to the brand gradient.
  */
-const HERO_IMAGE = "/images/auth-hero.jpg";
+const HERO_IMAGE = "src/assets/auth-image.png";
 const CURRENT_YEAR = new Date().getFullYear();
 
 type AuthLayoutProps = {
@@ -24,7 +30,14 @@ type AuthLayoutProps = {
   variant?: "plain" | "card";
 };
 
-export default function AuthLayout({ title, backTo, dots, children, footer, variant = "plain" }: AuthLayoutProps) {
+export default function AuthLayout({
+  title,
+  backTo,
+  dots,
+  children,
+  footer,
+  variant = "plain",
+}: AuthLayoutProps) {
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -35,10 +48,16 @@ export default function AuthLayout({ title, backTo, dots, children, footer, vari
     <div className="flex min-h-full bg-white">
       <BrandPanel />
 
-      <main className={`relative flex min-h-screen flex-1 flex-col ${variant === "card" ? "bg-slate-50" : ""}`}>
+      <main
+        className={`relative flex min-h-screen flex-1 flex-col ${variant === "card" ? "bg-slate-50" : ""}`}
+      >
         <header className="flex items-center justify-between px-6 py-5 sm:px-10">
           {backTo === "history" ? (
-            <button type="button" onClick={() => navigate(-1)} className={backClass}>
+            <button
+              type="button"
+              onClick={() => navigate(-1)}
+              className={backClass}
+            >
               <ArrowLeftIcon /> Back
             </button>
           ) : backTo ? (
@@ -67,7 +86,9 @@ export default function AuthLayout({ title, backTo, dots, children, footer, vari
           </div>
         </div>
 
-        {footer && <div className="px-6 pb-20 sm:pr-24 sm:pb-6 sm:pl-10">{footer}</div>}
+        {footer && (
+          <div className="px-6 pb-20 sm:pr-24 sm:pb-6 sm:pl-10">{footer}</div>
+        )}
 
         <button
           type="button"
@@ -108,15 +129,21 @@ function BrandPanel() {
           Track every Naira &amp; Dollar with absolute precision.
         </h2>
         <p className="mt-3 max-w-md text-sm text-white/75">
-          Institutional dual-currency accounting engineered for founders, remote professionals, and
-          high-growth African enterprises.
+          Institutional dual-currency accounting engineered for founders, remote
+          professionals, and high-growth African enterprises.
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-white/60">
           <span>© {CURRENT_YEAR} LedgerCraft Inc. All rights reserved.</span>
-          <a href="#" className="hover:text-white">Help Center</a>
-          <a href="#" className="hover:text-white">Terms of Service</a>
-          <a href="#" className="hover:text-white">Privacy Policy</a>
+          <a href="#" className="hover:text-white">
+            Help Center
+          </a>
+          <a href="#" className="hover:text-white">
+            Terms of Service
+          </a>
+          <a href="#" className="hover:text-white">
+            Privacy Policy
+          </a>
         </div>
       </div>
     </aside>
@@ -131,7 +158,9 @@ function Logo() {
       </span>
       <div className="leading-tight">
         <p className="text-sm font-semibold">LedgerCraft</p>
-        <p className="text-[10px] tracking-widest text-white/60 uppercase">Treasury Infrastructure</p>
+        <p className="text-[10px] tracking-widest text-white/60 uppercase">
+          Treasury Infrastructure
+        </p>
       </div>
     </div>
   );
@@ -150,7 +179,10 @@ function MobileLogo() {
 
 function StepDots({ current, total }: { current: number; total: number }) {
   return (
-    <div className="flex items-center gap-1.5" aria-label={`Step ${current} of ${total}`}>
+    <div
+      className="flex items-center gap-1.5"
+      aria-label={`Step ${current} of ${total}`}
+    >
       {Array.from({ length: total }, (_, i) => (
         <span
           key={i}
@@ -176,7 +208,11 @@ function LanguageSelect() {
         <option value="en-GB">English (UK)</option>
         <option value="fr">Français</option>
       </select>
-      <ChevronDownIcon width={12} height={12} className="pointer-events-none absolute right-0" />
+      <ChevronDownIcon
+        width={12}
+        height={12}
+        className="pointer-events-none absolute right-0"
+      />
     </label>
   );
 }
