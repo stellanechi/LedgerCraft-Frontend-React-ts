@@ -12,7 +12,13 @@ import {
   SecondaryButton,
   TextField,
 } from "../../components/auth/FormControls";
-import { FingerprintIcon, GoogleIcon, KeyIcon, MailIcon, ShieldCheckIcon } from "../../components/auth/icons";
+import {
+  FingerprintIcon,
+  GoogleIcon,
+  KeyIcon,
+  MailIcon,
+  ShieldCheckIcon,
+} from "../../components/auth/icons";
 import { validateEmail } from "../../lib/validation";
 import { signIn } from "../../services/auth";
 
@@ -21,7 +27,11 @@ export default function SignIn() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [remember, setRemember] = useState(true);
-  const [errors, setErrors] = useState<{ email?: string; password?: string; form?: string }>({});
+  const [errors, setErrors] = useState<{
+    email?: string;
+    password?: string;
+    form?: string;
+  }>({});
   const [loading, setLoading] = useState(false);
 
   async function handleSubmit(e: FormEvent) {
@@ -36,28 +46,38 @@ export default function SignIn() {
     setLoading(true);
     try {
       await signIn({ email: email.trim(), password, remember });
-      navigate("/"); // TODO: send to the dashboard once it exists
+      navigate("/dashboard");
     } catch (err) {
-      setErrors({ form: err instanceof Error ? err.message : "Something went wrong." });
+      setErrors({
+        form: err instanceof Error ? err.message : "Something went wrong.",
+      });
     } finally {
       setLoading(false);
     }
   }
 
   return (
-    <AuthLayout title="Sign In" backTo="history" dots={{ current: 1, total: 3 }}>
+    <AuthLayout
+      title="Sign In"
+      backTo="history"
+      dots={{ current: 1, total: 3 }}
+    >
       <Eyebrow>Dual-currency engine v2.4</Eyebrow>
-      <h1 className="mt-2 text-2xl font-bold tracking-tight">Welcome back to LedgerCraft</h1>
-      <p className="mt-1 text-sm text-muted">Sign in to access your personal and shared workspaces.</p>
+      <h1 className="mt-2 text-2xl font-bold tracking-tight">
+        Welcome back to LedgerCraft
+      </h1>
+      <p className="mt-1 text-sm text-muted">
+        Sign in to access your personal and shared workspaces.
+      </p>
 
-      <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+      {/* <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
         <SecondaryButton>
           <GoogleIcon /> Continue with Google
         </SecondaryButton>
         <SecondaryButton>
           <FingerprintIcon /> Passkey / Touch ID
         </SecondaryButton>
-      </div>
+      </div> */}
 
       <div className="my-5">
         <Divider>Or continue with email</Divider>
@@ -81,7 +101,10 @@ export default function SignIn() {
         <PasswordField
           label="Password"
           aside={
-            <Link to="/forgot-password" className="font-medium text-brand-600 hover:underline">
+            <Link
+              to="/forgot-password"
+              className="font-medium text-brand-600 hover:underline"
+            >
               Forgot password?
             </Link>
           }
@@ -94,30 +117,48 @@ export default function SignIn() {
         />
 
         <div className="flex items-center justify-between">
-          <Checkbox label="Remember this device for 30 days" checked={remember} onChange={(e) => setRemember(e.target.checked)} />
+          <Checkbox
+            label="Remember this device for 30 days"
+            checked={remember}
+            onChange={(e) => setRemember(e.target.checked)}
+          />
           <span className="inline-flex items-center gap-1 text-[11px] font-medium text-muted">
             <ShieldCheckIcon width={12} height={12} /> TLS 1.3
           </span>
         </div>
 
-        <PrimaryButton loading={loading}>Sign in to LedgerCraft</PrimaryButton>
+        <PrimaryButton loading={loading} className="cursor-pointer">
+          Sign in to LedgerCraft
+        </PrimaryButton>
       </form>
 
       <div className="mt-5">
         <InfoNote icon={<ShieldCheckIcon width={14} height={14} />}>
-          <p className="font-semibold text-ink">Institutional Cryptographic Vault</p>
-          Sessions are protected by AES-256 multi-tenant ledger shielding and hardware-level token signing.
+          <p className="font-semibold text-ink">
+            Institutional Cryptographic Vault
+          </p>
+          Sessions are protected by AES-256 multi-tenant ledger shielding and
+          hardware-level token signing.
         </InfoNote>
       </div>
 
       <p className="mt-6 text-center text-xs text-muted">
         By signing in, you acknowledge LedgerCraft's{" "}
-        <a href="#" className="font-medium text-ink underline">Terms of Service</a> and{" "}
-        <a href="#" className="font-medium text-ink underline">Privacy Policy</a>.
+        <a href="#" className="font-medium text-ink underline">
+          Terms of Service
+        </a>{" "}
+        and{" "}
+        <a href="#" className="font-medium text-ink underline">
+          Privacy Policy
+        </a>
+        .
       </p>
       <p className="mt-4 text-center text-sm text-muted">
         Don't have an account?{" "}
-        <Link to="/create-account" className="font-semibold text-brand-600 hover:underline">
+        <Link
+          to="/create-account"
+          className="font-semibold text-brand-600 hover:underline"
+        >
           Create an account
         </Link>
       </p>

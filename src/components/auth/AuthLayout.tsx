@@ -9,11 +9,6 @@ import {
   VaultIcon,
 } from "./icons";
 
-/**
- * Photo shown behind the left brand panel. Importing it lets Vite bundle it
- * with a hashed URL, so it also works in production builds. For a sharp
- * result on retina screens the source should be at least ~1200px wide.
- */
 const CURRENT_YEAR = new Date().getFullYear();
 
 type AuthLayoutProps = {
